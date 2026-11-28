@@ -5,165 +5,185 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cotizador Integral Córdoba</title>
 <style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#121417;color:#f1f3f5;padding-bottom:105px}
-.header{background:#1e2227;padding:12px;text-align:center;border-bottom:2px solid #f59f00}
-.header h1{margin:0;font-size:16px;color:#f59f00}
-.header small{color:#adb5bd;font-size:11px;display:block;margin-top:2px}
-.tabs{display:flex;background:#1e2227;border-bottom:1px solid #343a40;overflow-x:auto}
-.tab{flex:1;padding:11px 6px;text-align:center;font-weight:bold;font-size:11px;color:#adb5bd;border-bottom:3px solid transparent;white-space:nowrap}
-.tab.active{color:#f59f00;border-bottom:3px solid #f59f00;background:#252a30}
-.container{padding:10px;max-width:600px;margin:auto}
-.card{background:#1e2227;padding:10px;border-radius:10px;margin-bottom:8px;border:1px solid #2c3138}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-label{font-size:10px;color:#adb5bd;display:block;margin-bottom:3px}
-input,select{width:100%;padding:8px;font-size:13px;font-weight:bold;border-radius:6px;border:1px solid #495057;background:#121417;color:#fff}
-.item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #2c3138}
-.item:last-child{border:none}
-.it-name{font-size:12px;font-weight:bold}
-.it-sub{font-size:11px;color:#adb5bd}
-.qty{display:flex;align-items:center;gap:6px}
-.btn-q{width:32px;height:32px;border-radius:6px;border:none;background:#343a40;color:#fff;font-size:16px;font-weight:bold}
-.semaforo{padding:10px;border-radius:10px;margin-bottom:10px;text-align:center;border:2px solid #495057}
-.sem-red{background:#3b1818;border-color:#ff6b6b;color:#ffc9c9}
-.sem-yel{background:#3b3014;border-color:#fcc419;color:#fff3bf}
-.sem-grn{background:#14361d;border-color:#51cf66;color:#d3f9d8}
-input[type=range]{padding:0;margin:6px 0;accent-color:#f59f00}
-.footer{position:fixed;bottom:0;left:0;right:0;background:#1e2227;border-top:2px solid #f59f00;padding:8px 10px}
-.f-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
-.f-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.btn-exp{border:none;padding:10px 4px;border-radius:6px;font-weight:bold;font-size:11.5px;color:#fff}
-.b-wa{background:#2b8a3e}.b-pdf{background:#c92a2a}.b-doc{background:#1864ab}
-.btn-rs{background:#495057;color:#fff;border:none;padding:4px 8px;border-radius:5px;font-size:11px}
-#print-area{display:none}
-@media print{body{background:#fff;color:#000}.tabs,.footer,.semaforo,.no-print{display:none!important}#print-area{display:block!important;padding:15px}}
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: #121417; color: #f1f3f5; padding-bottom: 100px; }
+  .header { background: #1e2227; padding: 14px; text-align: center; border-bottom: 2px solid #f59f00; }
+  .header h1 { margin: 0; font-size: 17px; color: #f59f00; }
+  .header p { margin: 4px 0 0; font-size: 11px; color: #adb5bd; }
+  
+  #login-screen { padding: 30px 20px; max-width: 380px; margin: 40px auto; text-align: center; background: #1e2227; border-radius: 12px; border: 1px solid #343a40; }
+  #login-screen input { width: 100%; padding: 14px; font-size: 16px; border-radius: 8px; border: 1px solid #495057; background: #121417; color: #fff; text-align: center; margin: 15px 0; text-transform: uppercase; }
+  #login-screen button { width: 100%; padding: 14px; font-size: 16px; font-weight: bold; background: #f59f00; color: #121417; border: none; border-radius: 8px; cursor: pointer; }
+  #error-msg { color: #ff6b6b; font-size: 13px; display: none; margin-top: 10px; }
+
+  .tabs { display: flex; overflow-x: auto; background: #1e2227; border-bottom: 1px solid #343a40; }
+  .tab { flex: 1; min-width: 90px; padding: 12px 6px; text-align: center; font-size: 12px; font-weight: bold; cursor: pointer; color: #adb5bd; border-bottom: 3px solid transparent; }
+  .tab.active { color: #f59f00; border-bottom: 3px solid #f59f00; background: #252a30; }
+
+  .container { padding: 12px; max-width: 600px; margin: auto; }
+  .config-box { background: #1e2227; padding: 12px; border-radius: 10px; margin-bottom: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border: 1px solid #343a40; }
+  .config-box label { font-size: 10px; color: #adb5bd; display: block; margin-bottom: 4px; }
+  .config-box input { width: 100%; padding: 9px; font-size: 15px; font-weight: bold; border-radius: 6px; border: 1px solid #495057; background: #121417; color: #51cf66; }
+
+  .search-box { width: 100%; padding: 11px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #495057; background: #1e2227; color: #fff; font-size: 14px; }
+
+  .item-card { background: #1e2227; padding: 11px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #2c3138; }
+  .item-info { flex: 1; padding-right: 8px; }
+  .item-title { font-size: 13px; font-weight: bold; margin-bottom: 3px; }
+  .item-sub { font-size: 11px; color: #adb5bd; }
+  .qty-controls { display: flex; align-items: center; gap: 6px; }
+  .btn-qty { width: 32px; height: 32px; border-radius: 6px; border: none; background: #343a40; color: #fff; font-size: 18px; font-weight: bold; cursor: pointer; }
+  .btn-qty:active { background: #f59f00; color: #121417; }
+  .qty-val { width: 26px; text-align: center; font-weight: bold; font-size: 14px; }
+
+  .footer-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e2227; border-top: 2px solid #f59f00; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
+  .total-box span { font-size: 10px; color: #adb5bd; display: block; }
+  .total-box strong { font-size: 18px; color: #51cf66; }
+  .btn-whatsapp { background: #2b8a3e; color: #fff; border: none; padding: 11px 14px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
+  .btn-reset { background: #495057; color: #fff; border: none; padding: 11px; border-radius: 8px; font-size: 12px; margin-right: 5px; cursor: pointer; }
 </style>
 </head>
 <body>
-<div class="header"><h1>🛠️ COTIZADOR INTEGRAL • CÓRDOBA</h1><small id="prof-badge">Electricidad • Pintura • Plomería • Albañilería • Durlock</small></div>
-<div class="tabs">
-  <div class="tab active" id="t-elec" onclick="setTab('elec')">⚡ ELECT.</div>
-  <div class="tab" id="t-pint" onclick="setTab('pint')">🎨 PINTURA</div>
-  <div class="tab" id="t-plom" onclick="setTab('plom')">🚰 PLOMERÍA</div>
-  <div class="tab" id="t-alba" onclick="setTab('alba')">🧱 ALBAÑIL.</div>
-  <div class="tab" id="t-durl" onclick="setTab('durl')">🏗️ DURLOCK</div>
-  <div class="tab" id="t-perf" onclick="setTab('perf')">⚙️ PERFIL</div>
+
+<div class="header">
+  <h1>⚡ COTIZADOR INTEGRAL CÓRDOBA</h1>
+  <p>Obra, Electricidad, Durlock, Pintura y Plomería</p>
 </div>
-<div class="container" id="view-main">
-  <div class="card no-print"><input type="text" id="cli-name" placeholder="Cliente / Obra (Ej: Juan Pérez - Nueva Córdoba)"></div>
-  <div class="card grid2 no-print">
-    <div><label>DIFICULTAD / URGENCIA</label><select id="factor" onchange="syncSlider()"><option value="1.0">Estándar (1.0x)</option><option value="1.15">Altura / Difícil (+15%)</option><option value="1.30">Urgencia / Finde (+30%)</option></select></div>
-    <div><label>VIÁTICOS ($)</label><input type="number" id="viaticos" value="5000" oninput="calc()"></div>
+
+<div id="login-screen">
+  <h3 style="margin-top:0;">Acceso Profesional</h3>
+  <p style="font-size:13px; color:#adb5bd;">Ingresa tu clave de acceso para abrir el cotizador</p>
+  <input type="text" id="pass-input" placeholder="CLAVE DE ACCESO">
+  <button onclick="checkPass()">INGRESAR</button>
+  <div id="error-msg">Clave incorrecta. Intenta de nuevo.</div>
+</div>
+
+<div id="app-main" style="display:none;">
+  <div class="tabs">
+    <div class="tab active" id="tab-elec" onclick="switchTab('elec')">⚡ ELECTRICIDAD</div>
+    <div class="tab" id="tab-remo" onclick="switchTab('remo')">🧱 DURLOCK/ALBAÑIL</div>
+    <div class="tab" id="tab-pint" onclick="switchTab('pint')">🎨 PINTURA/PLOMERÍA</div>
   </div>
-  <div id="sem-box" class="semaforo sem-grn">
-    <div style="font-size:13px;font-weight:bold" id="sem-status">🟢 Listo para cotizar</div>
-    <div style="font-size:20px;font-weight:bold" id="final-price">$0</div>
-    <input type="range" id="price-slider" min="0" max="100000" step="500" value="0" oninput="calc()">
-    <div style="font-size:11px" id="sem-msg">Suma ítems abajo (puedes combinar rubros)</div>
+
+  <div class="container">
+    <div class="config-box">
+      <div>
+        <label id="base-label">VALOR BOCA BASE ($)</label>
+        <input type="number" id="base-price" value="35000" oninput="render()">
+      </div>
+      <div>
+        <label>MARGEN / GASTOS (%)</label>
+        <input type="number" id="margin-pct" value="15" oninput="render()">
+      </div>
+    </div>
+
+    <input type="text" id="search-input" class="search-box" placeholder="🔍 Buscar trabajo..." oninput="render()">
+
+    <div id="items-list"></div>
   </div>
-  <div class="card no-print">
-    <input type="text" id="search" placeholder="🔍 Buscar trabajo..." oninput="renderList()" style="margin-bottom:8px">
-    <div id="list"></div>
+
+  <div class="footer-bar">
+    <div class="total-box">
+      <span>TOTAL MANO DE OBRA</span>
+      <strong id="grand-total">$0</strong>
+    </div>
+    <div>
+      <button class="btn-reset" onclick="resetAll()">Limpiar</button>
+      <button class="btn-whatsapp" onclick="copyWhatsApp()">📋 WhatsApp</button>
+    </div>
   </div>
 </div>
-<div class="container" id="view-perf" style="display:none">
-  <div class="card grid2">
-    <div><label>TU NOMBRE / EMPRESA</label><input type="text" id="prof-name" oninput="saveProf()"></div>
-    <div><label>MATRÍCULA (ERSeP / Gas)</label><input type="text" id="prof-mat" oninput="saveProf()"></div>
-  </div>
-  <div class="card grid2">
-    <div><label>GASTOS FIJOS MES ($)</label><input type="number" id="gastos" value="250000" oninput="saveProf();calc()"></div>
-    <div><label>SUELDO META MES ($)</label><input type="number" id="sueldo" value="950000" oninput="saveProf();calc()"></div>
-    <div><label>HORAS PRODUCTIVAS/MES</label><input type="number" id="horas" value="120" oninput="saveProf();calc()"></div>
-    <div><label>TU COSTO HORA PISO</label><input type="text" id="ch-res" readonly style="color:#f59f00"></div>
-  </div>
-</div>
-<div id="print-area"></div>
-<div class="footer">
-  <div class="f-top">
-    <div><span style="font-size:10px;color:#adb5bd">SUGERIDO REF: </span><strong id="ref-tot" style="color:#f59f00;font-size:13px">$0</strong></div>
-    <button class="btn-rs" onclick="resetQ()">Limpiar Todo</button>
-  </div>
-  <div class="f-btns">
-    <button class="btn-exp b-wa" onclick="exportDoc('wa')">📲 WhatsApp</button>
-    <button class="btn-exp b-pdf" onclick="exportDoc('pdf')">📄 PDF</button>
-    <button class="btn-exp b-doc" onclick="exportDoc('doc')">📝 Word</button>
-  </div>
-</div>
+
 <script>
-let curTab='elec';
-const db={
-  elec:[
-    {n:"Boca completa mampostería (EPAC)",u:"Boca",p:38000,h:2,q:0},
-    {n:"Boca en Durlock / Steel Frame",u:"Boca",p:32300,h:1.5,q:0},
-    {n:"Recableado en cañería existente",u:"Boca",p:22800,h:1,q:0},
-    {n:"Detección y reparación fuga a tierra",u:"Serv",p:57000,h:2.5,q:0},
-    {n:"Tablero seccional hasta 8 polos",u:"Unid",p:133000,h:4,q:0},
-    {n:"Cambio térmica / disyuntor",u:"Unid",p:20900,h:0.75,q:0},
-    {n:"Protector de tensión en tablero",u:"Unid",p:32300,h:1,q:0},
-    {n:"Puesta a tierra con jabalina y caja",u:"Unid",p:95000,h:3,q:0},
-    {n:"Acometida monofásica completa",u:"Unid",p:171000,h:6,q:0},
-    {n:"Certificación ERSeP + protocolo",u:"Trám",p:114000,h:3.5,q:0},
-    {n:"Colocación luminaria / ventilador",u:"Unid",p:24000,h:1,q:0},
-    {n:"Circuito dedicado Aire Acondicionado",u:"Unid",p:68400,h:2.5,q:0}
-  ],
-  pint:[
-    {n:"Pintura interior látex (2 manos)",u:"m²",p:5500,h:0.35,q:0},
-    {n:"Cielorraso interior látex (2 manos)",u:"m²",p:6500,h:0.45,q:0},
-    {n:"Enduido completo + lijado + 2 manos",u:"m²",p:13000,h:0.85,q:0},
-    {n:"Pintura exterior / frentes",u:"m²",p:8500,h:0.55,q:0},
-    {n:"Revestimiento plástico (Tarquini)",u:"m²",p:18000,h:1,q:0},
-    {n:"Impermeabilización techo (3 manos)",u:"m²",p:11500,h:0.65,q:0},
-    {n:"Puerta placa o abertura estándar",u:"Unid",p:42000,h:2.5,q:0}
-  ],
-  plom:[
-    {n:"Boca agua fría/caliente termofusión",u:"Boca",p:42000,h:2.2,q:0},
-    {n:"Desagüe cloacal / pluvial PVC 110",u:"ml",p:18000,h:0.9,q:0},
-    {n:"Colocación juego baño (inodoro/bidet/lav)",u:"Jgo",p:95000,h:4.5,q:0},
-    {n:"Colocación grifería / flexible / sifón",u:"Unid",p:24000,h:1,q:0},
-    {n:"Instalación termotanque / calefón",u:"Unid",p:65000,h:3,q:0},
-    {n:"Instalación tanque agua + flotante",u:"Unid",p:85000,h:4,q:0}
-  ],
-  alba:[
-    {n:"Mampostería ladrillo hueco 12/18",u:"m²",p:19500,h:1.1,q:0},
-    {n:"Revoque grueso y fino interior",u:"m²",p:18000,h:1,q:0},
-    {n:"Carpeta niveladora cemento (3-4cm)",u:"m²",p:14000,h:0.75,q:0},
-    {n:"Colocación cerámica / porcelanato",u:"m²",p:22000,h:1.2,q:0},
-    {n:"Picado y cierre de canaletas",u:"ml",p:9500,h:0.5,q:0},
-    {n:"Jornal oficial albañil (8 hs)",u:"Día",p:78000,h:8,q:0}
-  ],
-  durl:[
-    {n:"Tabique Durlock 12.5mm dos caras",u:"m²",p:23000,h:1.2,q:0},
-    {n:"Cielorraso junta tomada estándar",u:"m²",p:25000,h:1.3,q:0},
-    {n:"Revestimiento pared placa pegada/perfil",u:"m²",p:18500,h:0.95,q:0},
-    {n:"Cajón / taparrollo / garganta luz",u:"ml",p:16000,h:0.85,q:0}
-  ]
-};
-function setTab(t){
-  curTab=t;
-  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
-  document.getElementById('t-'+t).classList.add('active');
-  document.getElementById('view-main').style.display=t==='perf'?'none':'block';
-  document.getElementById('view-perf').style.display=t==='perf'?'block':'none';
-  if(t!=='perf')renderList();
-}
-function renderList(){
-  const q=document.getElementById('search').value.toLowerCase();
-  const f=parseFloat(document.getElementById('factor').value);
-  const box=document.getElementById('list');box.innerHTML='';
-  db[curTab].forEach((it,i)=>{
-    if(q&&!it.n.toLowerCase().includes(q))return;
-    const pr=Math.round(it.p*f);
-    box.innerHTML+=`<div class="item"><div><div class="it-name">${it.n}</div><div class="it-sub">$${pr.toLocaleString('es-AR')} / ${it.u} (${it.h}h)</div></div><div class="qty"><button class="btn-q" onclick="chg(${i},-1)">-</button><b>${it.q}</b><button class="btn-q" onclick="chg(${i},1)">+</button></div></div>`;
-  });
-}
-function chg(i,d){db[curTab][i].q=Math.max(0,db[curTab][i].q+d);renderList();syncSlider();}
-function getTotals(){
-  const f=parseFloat(document.getElementById('factor').value);
-  const v=parseFloat(document.getElementById('viaticos').value)||0;
-  let ref=0,hrs=0;
-  Object.values(db).forEach(arr=>arr.forEach(it=>{if(it.q>0){ref+=it.p*f*it.q;hrs+=it.h*it.q;}}));
-  return{ref:Math.round(ref>0?ref+v:0),hrs};
-}
-function syncSlider(){
-  
+  const CLAVE_ACCESO = "OBRA2026";
+  let currentTab = 'elec';
+
+  const data = {
+    elec: {
+      base: 35000,
+      label: "VALOR BOCA BASE ($)",
+      items: [
+        { name: "Boca completa (cañería, cableado y bastidor)", unit: "Boca", coef: 1.0, qty: 0 },
+        { name: "Tablero seccional hasta 8 polos (armado)", unit: "Unidad", coef: 3.5, qty: 0 },
+        { name: "Tablero principal / trifásico completo", unit: "Unidad", coef: 5.5, qty: 0 },
+        { name: "Puesta a tierra con jabalina y caja inspección", unit: "Unidad", coef: 2.5, qty: 0 },
+        { name: "Recableado instalación existente (sin picar)", unit: "Boca", coef: 0.6, qty: 0 },
+        { name: "Colocación luminaria / aplique / plafón", unit: "Unidad", coef: 0.4, qty: 0 },
+        { name: "Instalación ventilador de techo con variador", unit: "Unidad", coef: 0.8, qty: 0 },
+        { name: "Acometida monofásica pilar reglamentario", unit: "Unidad", coef: 4.5, qty: 0 },
+        { name: "Visita técnica / diagnóstico de falla eléctrica", unit: "Visita", coef: 0.8, qty: 0 }
+      ]
+    },
+    remo: {
+      base: 45000,
+      label: "VALOR M² BASE REF. ($)",
+      items: [
+        { name: "Tabique Durlock 12.5mm dos caras + estructura", unit: "m²", coef: 0.65, qty: 0 },
+        { name: "Cielorraso junta tomada placa 9.5/12.5mm", unit: "m²", coef: 0.75, qty: 0 },
+        { name: "Cajón / taparrollo Durlock lineal", unit: "ml", coef: 0.45, qty: 0 },
+        { name: "Revoque grueso y fino en pared interior", unit: "m²", coef: 0.55, qty: 0 },
+        { name: "Contrapiso y carpeta niveladora", unit: "m²", coef: 0.50, qty: 0 },
+        { name: "Colocación cerámica / porcelanato en piso", unit: "m²", coef: 0.60, qty: 0 },
+        { name: "Revestimiento cerámico en pared baño/cocina", unit: "m²", coef: 0.65, qty: 0 },
+        { name: "Picado y apertura de canaletas en pared", unit: "ml", coef: 0.25, qty: 0 }
+      ]
+    },
+    pint: {
+      base: 45000,
+      label: "VALOR M² BASE REF. ($)",
+      items: [
+        { name: "Pintura interior (lijado, enduido parcial, 2 manos)", unit: "m²", coef: 0.30, qty: 0 },
+        { name: "Enduido completo en pared + lijado + fijador", unit: "m²", coef: 0.35, qty: 0 },
+        { name: "Pintura exterior / impermeabilización frentes", unit: "m²", coef: 0.40, qty: 0 },
+        { name: "Pintura cielorraso látex blanco (2 manos)", unit: "m²", coef: 0.32, qty: 0 },
+        { name: "Esmalte sintético en aberturas / rejas", unit: "m²", coef: 0.45, qty: 0 },
+        { name: "Instalación grifería / sanitarios baño completo", unit: "Juego", coef: 1.80, qty: 0 },
+        { name: "Cañería termofusión agua fría/caliente punto", unit: "Punto", coef: 0.85, qty: 0 },
+        { name: "Instalación tanque de agua + flotante + bajada", unit: "Unidad", coef: 2.20, qty: 0 }
+      ]
+    }
+  };
+
+  function checkPass() {
+    const val = document.getElementById('pass-input').value.trim().toUpperCase();
+    if (val === CLAVE_ACCESO) {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app-main').style.display = 'block';
+      localStorage.setItem('obra_unlocked', '1');
+      render();
+    } else {
+      document.getElementById('error-msg').style.display = 'block';
+    }
+  }
+
+  if (localStorage.getItem('obra_unlocked') === '1') {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app-main').style.display = 'block';
+  }
+
+  function switchTab(tab) {
+    data[currentTab].base = parseFloat(document.getElementById('base-price').value) || 0;
+    currentTab = tab;
+    ['elec', 'remo', 'pint'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('active', tab === t);
+    });
+    document.getElementById('base-label').innerText = data[tab].label;
+    document.getElementById('base-price').value = data[tab].base;
+    render();
+  }
+
+  function updateQty(idx, delta) {
+    data[currentTab].items[idx].qty = Math.max(0, data[currentTab].items[idx].qty + delta);
+    render();
+  }
+
+  function render() {
+    const base = parseFloat(document.getElementById('base-price').value) || 0;
+    const margin = (parseFloat(document.getElementById('margin-pct').value) || 0) / 100;
+    const query = document.getElementById('search-input').value.toLowerCase();
+    const list = document.getElementById('items-list');
+    list.innerHTML = '';
+
+    data[currentTab].items.forEach((item, idx) => {
+      if (query && !item.name.toLowerCase().includes(query)) return;
+      const unitPrice = Math.round(base * item.coef * (1 + margin));
